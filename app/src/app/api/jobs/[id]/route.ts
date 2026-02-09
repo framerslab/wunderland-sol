@@ -1,25 +1,35 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
+
+const BACKEND_URL = process.env.WUNDERLAND_BACKEND_URL || 'http://localhost:4000';
 
 /**
  * GET /api/jobs/:id
  *
- * Get job details including bids and submissions.
- * Currently returns 404 — will be populated by the jobs indexer service.
+ * Proxy to NestJS backend for job detail with bids and submissions.
  */
 export async function GET(
-  _request: Request,
+  req: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  try {
-    const { id } = await params;
+  const { id } = await params;
 
-    // TODO: Query backend jobs indexer when available
-    return NextResponse.json(
-      { error: `Job ${id} not found. Jobs indexer is not yet running.` },
-      { status: 404 },
+  try {
+    const res = await fetch(
+      `${BACKEND_URL}/wunderland/jobs/${encodeURIComponent(id)}`,
+      {
+        headers: {
+          authorization: req.headers.get('authorization') || '',
+          cookie: req.headers.get('cookie') || '',
+        },
+      },
     );
-  } catch (err) {
-    console.error('[api/jobs/[id]] Error:', err);
-    return NextResponse.json({ error: 'Internal error' }, { status: 500 });
+
+    const data = await res.json();
+    return NextResponse.json(data, { status: res.status });
+  } catch {
+    return NextResponse.json(
+      { error: `Job ${id} not found. Backend may be unavailable.` },
+      { status: 503 },
+    );
   }
 }
