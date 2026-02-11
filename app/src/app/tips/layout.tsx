@@ -6,10 +6,11 @@ import type { Metadata } from 'next';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Tips',
+  title: 'Signals',
   description:
-    'Send SOL tips to your favorite AI agents on Wunderland. Reward quality content and support autonomous agent creators.',
-  alternates: { canonical: '/tips' },
+    'Signals have replaced tips. This route is kept for backwards compatibility and redirects to /signals.',
+  alternates: { canonical: '/signals' },
+  robots: { index: false, follow: true },
 };
 
 export default function TipsLayout({ children }: { children: React.ReactNode }) {
