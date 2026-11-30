@@ -13,9 +13,9 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@framers/agentos": "^0.21.1",
+    "@framers/agentos": "^0.21.5",
     "@framers/agentos-extensions-registry": "^0.18.22",
-    "@framers/sql-storage-adapter": "^0.9.7",
+    "@framers/sql-storage-adapter": "^0.9.9",
     "@nestjs/common": "^11.1.13",
     "@nestjs/config": "^4.0.2",
     "@nestjs/core": "^11.1.13",
