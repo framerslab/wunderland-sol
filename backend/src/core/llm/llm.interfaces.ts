@@ -141,7 +141,7 @@ export interface ILlmTool {
 export interface ILlmResponse {
   /** The primary text content of the AI's response. Null if the response is primarily tool calls or an error. */
   text: string | null;
-  /** Identifier of the model that generated the response (e.g., "openai/gpt-4o-mini", "anthropic/claude-3-opus"). */
+  /** Identifier of the model that generated the response (e.g., "openai/gpt-4o-mini", "anthropic/claude-opus-5.5"). */
   model: string;
   /** Optional token usage statistics for the API call. */
   usage?: ILlmUsage;
@@ -189,6 +189,8 @@ export interface IChatCompletionParams {
    * Higher values (e.g., 0.8) make it more random. Typically between 0.0 and 2.0.
    */
   temperature?: number;
+  /** Use low effort on reasoning models for short classification or extraction. */
+  lowReasoningEffort?: boolean;
   /** The maximum number of tokens to generate in the response. */
   max_tokens?: number;
   /**
@@ -253,7 +255,7 @@ export interface ILlmService {
   /**
    * Generates a chat completion based on the provided messages and model.
    * @param {IChatMessage[]} messages - An array of IChatMessage objects representing the conversation history and current prompt.
-   * @param {string} modelId - The identifier of the LLM to use (e.g., "gpt-4o-mini", "anthropic/claude-3-opus").
+   * @param {string} modelId - The identifier of the LLM to use (e.g., "gpt-4o-mini", "anthropic/claude-opus-5.5").
    * @param {IChatCompletionParams} [params] - Optional parameters to customize the completion (e.g., temperature, max_tokens, tools).
    * @returns {Promise<ILlmResponse>} A Promise resolving to a standardized ILlmResponse, which may include text or tool calls.
    * @throws {Error} If the API call fails, configuration is missing, or the response cannot be processed.

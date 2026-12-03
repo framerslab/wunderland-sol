@@ -56,7 +56,7 @@ export class OpenRouterLlmService implements ILlmService {
    * Generates a chat completion using the OpenRouter API.
    *
    * @param {IChatMessage[]} messages - The array of chat messages.
-   * @param {string} modelId - The OpenRouter model ID (e.g., "openai/gpt-4o-mini", "anthropic/claude-3-haiku").
+   * @param {string} modelId - The OpenRouter model ID (e.g., "openai/gpt-4o-mini", "anthropic/claude-haiku-5.5").
    * @param {IChatCompletionParams} [params] - Optional parameters for the completion, including tools.
    * @returns {Promise<ILlmResponse>} A promise that resolves to the LLM response.
    * @throws {Error} If the API call fails.
@@ -67,19 +67,33 @@ export class OpenRouterLlmService implements ILlmService {
     params?: IChatCompletionParams
   ): Promise<ILlmResponse> {
     const mappedModelId = this.mapToProviderModelId(modelId);
+    const isClaude55 = /^anthropic\/claude-(?:haiku|sonnet|opus)-5\.5(?:$|:)/.test(mappedModelId);
+    const forcedTool = typeof params?.tool_choice === 'object' ? params.tool_choice.function.name : undefined;
+    const useToolInstruction = !!forcedTool && /^anthropic\/claude-(?:sonnet|opus)-5\.5(?:$|:)/.test(mappedModelId);
+    const requestMessages = useToolInstruction
+      ? [{ role: 'system', content: `Call the ${forcedTool} tool to answer the request.` }, ...messages]
+      : [...messages];
+    if (isClaude55 && requestMessages[requestMessages.length - 1]?.role === 'assistant') {
+      requestMessages.push({ role: 'user', content: 'Continue the previous response.' });
+    }
     try {
       const payload: Record<string, any> = { // Use Record<string, any> for flexibility with OpenRouter
         model: mappedModelId,
-        messages,
-        temperature: params?.temperature ?? parseFloat(process.env.LLM_DEFAULT_TEMPERATURE || '0.7'),
+        messages: requestMessages,
+        temperature: isClaude55 ? undefined : params?.temperature ?? parseFloat(process.env.LLM_DEFAULT_TEMPERATURE || '0.7'),
         max_tokens: params?.max_tokens ?? parseInt(process.env.LLM_DEFAULT_MAX_TOKENS || '2048'),
-        top_p: params?.top_p,
+        top_p: isClaude55 ? undefined : params?.top_p,
+        reasoning: isClaude55 && (params?.lowReasoningEffort || mappedModelId.startsWith('anthropic/claude-haiku-'))
+          ? { effort: 'low' }
+          : undefined,
         stop: params?.stop,
         user: params?.user,
         stream: params?.stream ?? false, // OpenRouter supports stream, though we default to non-streamed here
         // Pass tool parameters if present (OpenRouter passes these to compatible models like OpenAI's)
-        tools: params?.tools,
-        tool_choice: params?.tool_choice,
+        tools: useToolInstruction ? params?.tools?.map(tool => tool.function.name === forcedTool
+          ? { ...tool, function: { ...tool.function, strict: true } }
+          : tool) : params?.tools,
+        tool_choice: useToolInstruction ? 'auto' : params?.tool_choice,
       };
       
       // Remove undefined optional parameters
@@ -102,6 +116,9 @@ export class OpenRouterLlmService implements ILlmService {
         : undefined;
 
       const choice = responseData.choices[0];
+      if (isClaude55 && (choice?.finish_reason === 'content_filter' || choice?.message?.refusal)) {
+        throw new Error('Anthropic refused the request.');
+      }
       let toolCalls: ILlmToolCall[] | undefined = undefined;
 
       // OpenRouter passes through OpenAI's tool_calls structure
