@@ -16,11 +16,11 @@ describe('SmallModelResolver.resolveSmall', () => {
     expect(result.modelId).toBe('gpt-4o-mini');
   });
 
-  it('Anthropic primary resolves to claude-haiku-4-5-20251001', () => {
+  it('Anthropic primary resolves to claude-haiku-5-5', () => {
     const resolver = new SmallModelResolver({ primaryProvider: 'anthropic' });
     const result = resolver.resolveSmall();
     expect(result.providerId).toBe('anthropic');
-    expect(result.modelId).toBe('claude-haiku-4-5-20251001');
+    expect(result.modelId).toBe('claude-haiku-5-5');
   });
 
   it('Ollama primary resolves to llama3.2:3b', () => {
@@ -132,11 +132,11 @@ describe('SmallModelResolver.resolveDefault', () => {
     expect(result.modelId).toBe('gpt-4o');
   });
 
-  it('Anthropic returns claude-sonnet-4-5-20250929', () => {
+  it('Anthropic returns claude-sonnet-5-5', () => {
     const resolver = new SmallModelResolver({ primaryProvider: 'anthropic' });
     const result = resolver.resolveDefault();
     expect(result.providerId).toBe('anthropic');
-    expect(result.modelId).toBe('claude-sonnet-4-5-20250929');
+    expect(result.modelId).toBe('claude-sonnet-5-5');
   });
 
   it('Ollama returns llama3', () => {
@@ -193,7 +193,7 @@ describe('SmallModelResolver.getSmallModelMap', () => {
   it('returns a map with all known providers', () => {
     const map = SmallModelResolver.getSmallModelMap();
     expect(map['openai']).toBe('gpt-4o-mini');
-    expect(map['anthropic']).toBe('claude-haiku-4-5-20251001');
+    expect(map['anthropic']).toBe('claude-haiku-5-5');
     expect(map['ollama']).toBe('llama3.2:3b');
     expect(map['gemini']).toBe('gemini-2.0-flash-lite');
   });

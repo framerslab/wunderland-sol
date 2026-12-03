@@ -33,7 +33,7 @@ export class AnthropicLlmService implements ILlmService {
     }
     this.config = config;
     this.client = axios.create({
-      baseURL: this.config.baseUrl || 'https://api.anthropic.com',
+      baseURL: (this.config.baseUrl || 'https://api.anthropic.com').replace(/\/+$/, '').replace(/\/v1$/, ''),
       headers: {
         'Content-Type': 'application/json',
         'x-api-key': this.config.apiKey,
@@ -48,6 +48,9 @@ export class AnthropicLlmService implements ILlmService {
     params?: IChatCompletionParams,
   ): Promise<ILlmResponse> {
     const mappedModelId = this.mapToProviderModelId(modelId);
+    const isClaude55 = /^claude-(?:haiku|sonnet|opus)-5-5$/.test(mappedModelId);
+    const forcedTool = typeof params?.tool_choice === 'object' ? params.tool_choice.function.name : undefined;
+    const useToolInstruction = !!forcedTool && /^claude-(?:sonnet|opus)-5-5$/.test(mappedModelId);
 
     // Anthropic requires system message to be separate from the messages array.
     let systemPrompt: string | undefined;
@@ -108,6 +111,12 @@ export class AnthropicLlmService implements ILlmService {
       }
     }
 
+    const last = mergedMessages[mergedMessages.length - 1];
+    if (isClaude55 && last?.role === 'assistant') {
+      if (typeof last.content !== 'string') throw new Error('Send tool results before continuing a Claude tool turn.');
+      mergedMessages.push({ role: 'user', content: 'Continue the previous response.' });
+    }
+
     // Map tools to Anthropic format
     let anthropicTools: any[] | undefined;
     if (params?.tools?.length) {
@@ -115,6 +124,7 @@ export class AnthropicLlmService implements ILlmService {
         name: tool.function.name,
         description: tool.function.description,
         input_schema: tool.function.parameters,
+        ...(useToolInstruction && tool.function.name === forcedTool ? { strict: true } : {}),
       }));
     }
 
@@ -122,17 +132,23 @@ export class AnthropicLlmService implements ILlmService {
       model: mappedModelId,
       messages: mergedMessages,
       max_tokens: params?.max_tokens ?? parseInt(process.env.LLM_DEFAULT_MAX_TOKENS || '2048'),
-      temperature: params?.temperature ?? parseFloat(process.env.LLM_DEFAULT_TEMPERATURE || '0.7'),
+      ...(isClaude55
+        ? { output_config: { effort: params?.lowReasoningEffort || mappedModelId === 'claude-haiku-5-5' ? 'low' : 'medium' } }
+        : { temperature: params?.temperature ?? parseFloat(process.env.LLM_DEFAULT_TEMPERATURE || '0.7') }),
     };
 
+    if (useToolInstruction) {
+      const instruction = `Call the ${forcedTool} tool to answer the request.`;
+      systemPrompt = systemPrompt ? `${systemPrompt}\n${instruction}` : instruction;
+    }
     if (systemPrompt) payload.system = systemPrompt;
     if (anthropicTools?.length) payload.tools = anthropicTools;
-    if (params?.top_p !== undefined) payload.top_p = params.top_p;
+    if (!isClaude55 && params?.top_p !== undefined) payload.top_p = params.top_p;
     if (params?.stop) payload.stop_sequences = Array.isArray(params.stop) ? params.stop : [params.stop];
 
     // Map tool_choice
     if (params?.tool_choice) {
-      if (params.tool_choice === 'auto') {
+      if (params.tool_choice === 'auto' || useToolInstruction) {
         payload.tool_choice = { type: 'auto' };
       } else if (params.tool_choice === 'none') {
         // Omit tool_choice to let Anthropic default
@@ -145,6 +161,7 @@ export class AnthropicLlmService implements ILlmService {
       console.log(`AnthropicLlmService: Calling Anthropic with model: ${mappedModelId}`);
       const response = await this.client.post('/v1/messages', payload);
       const data = response.data;
+      if (data.stop_reason === 'refusal') throw new Error('Anthropic refused the request.');
 
       let text: string | null = null;
       const toolCalls: ILlmToolCall[] = [];

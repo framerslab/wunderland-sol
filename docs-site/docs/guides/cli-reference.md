@@ -43,7 +43,7 @@ wunderland chat           # Chat session (Terminal 2)
 ```bash
 # Switch LLM provider
 wunderland config set llmProvider anthropic
-wunderland config set llmModel claude-sonnet-4-6
+wunderland config set llmModel claude-sonnet-5-5
 
 # Switch voice provider
 wunderland config set voiceProvider elevenlabs

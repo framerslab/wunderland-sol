@@ -56,7 +56,7 @@ Read and write configuration values.
 ```bash
 wunderland config get llmProvider            # Read a value
 wunderland config set llmProvider anthropic   # Set a value
-wunderland config set llmModel claude-sonnet-4-6
+wunderland config set llmModel claude-sonnet-5-5
 wunderland config set voiceProvider openai
 wunderland config set ui.theme cyberpunk
 ```
@@ -333,7 +333,7 @@ wunderland voice test "Hello from Wunderland"
 
 ```bash
 wunderland config set llmProvider anthropic
-wunderland config set llmModel claude-sonnet-4-6
+wunderland config set llmModel claude-sonnet-5-5
 wunderland doctor   # verify
 wunderland chat     # test
 ```

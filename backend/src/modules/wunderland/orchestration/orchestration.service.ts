@@ -1333,7 +1333,7 @@ export class OrchestrationService implements OnModuleInit, OnModuleDestroy {
         providerId,
         apiKey,
         baseUrl: process.env.ANTHROPIC_API_BASE_URL || 'https://api.anthropic.com/v1',
-        defaultModel: process.env.MODEL_PREF_ANTHROPIC_DEFAULT || 'claude-3-haiku-20240307',
+        defaultModel: process.env.MODEL_PREF_ANTHROPIC_DEFAULT || 'claude-haiku-5-5',
         additionalHeaders: { 'anthropic-version': '2023-06-01' },
       };
     }
@@ -2125,7 +2125,7 @@ export class OrchestrationService implements OnModuleInit, OnModuleDestroy {
               { role: 'user', content: prompt } as any,
             ],
             moodModel,
-            { temperature: 0.1, max_tokens: 220 },
+            { temperature: 0.1, max_tokens: 220, lowReasoningEffort: true },
           );
           return String(resp.text ?? '').trim();
         },

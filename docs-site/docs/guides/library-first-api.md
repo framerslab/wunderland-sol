@@ -44,7 +44,7 @@ type WunderlandOptions = {
   llm?: {
     providerId?: string;   // 'openai' | 'anthropic' | 'openrouter' | 'ollama' | ...
     apiKey?: string;       // Falls back to env vars (OPENAI_API_KEY, etc.)
-    model?: string;        // e.g. 'gpt-4o', 'claude-sonnet-4-6', 'llama3.1:8b'
+    model?: string;        // e.g. 'gpt-4o', 'claude-sonnet-5-5', 'llama3.1:8b'
     baseUrl?: string;      // Custom endpoint URL
     fallback?: LLMProviderConfig;
   };

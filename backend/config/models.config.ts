@@ -80,6 +80,14 @@ export const MODEL_PRICING: Record<string, ModelConfig> = {
   'claude-sonnet-4-6': { inputCostPer1K: 0.003, outputCostPer1K: 0.015, displayName: 'Claude Sonnet 4.6', provider: 'openrouter' },
   'claude-haiku-4-5-20251001': { inputCostPer1K: 0.001, outputCostPer1K: 0.005, displayName: 'Claude Haiku 4.5', provider: 'openrouter' },
 
+  // Claude 5.5 rates for new calls. Historical IDs still price earlier usage.
+  'claude-haiku-5-5': { inputCostPer1K: 0.0001, outputCostPer1K: 0.0005, displayName: 'Claude Haiku 5.5', provider: 'anthropic' },
+  'claude-sonnet-5-5': { inputCostPer1K: 0.002, outputCostPer1K: 0.010, displayName: 'Claude Sonnet 5.5', provider: 'anthropic' },
+  'claude-opus-5-5': { inputCostPer1K: 0.004, outputCostPer1K: 0.020, displayName: 'Claude Opus 5.5', provider: 'anthropic' },
+  'anthropic/claude-haiku-5.5': { inputCostPer1K: 0.0001, outputCostPer1K: 0.0005, displayName: 'OpenRouter: Claude Haiku 5.5', provider: 'openrouter' },
+  'anthropic/claude-sonnet-5.5': { inputCostPer1K: 0.002, outputCostPer1K: 0.010, displayName: 'OpenRouter: Claude Sonnet 5.5', provider: 'openrouter' },
+  'anthropic/claude-opus-5.5': { inputCostPer1K: 0.004, outputCostPer1K: 0.020, displayName: 'OpenRouter: Claude Opus 5.5', provider: 'openrouter' },
+
   // OpenRouter Models
   'openai/gpt-6.2-sol': { inputCostPer1K: 0.002, outputCostPer1K: 0.010, displayName: 'OpenRouter: GPT-6.2 Sol', provider: 'openrouter' },
   'openai/gpt-6.2-astra': { inputCostPer1K: 0.008, outputCostPer1K: 0.040, displayName: 'OpenRouter: GPT-6.2 Astra', provider: 'openrouter' },

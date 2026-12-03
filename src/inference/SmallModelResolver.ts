@@ -13,7 +13,7 @@
 /** Known provider IDs and their corresponding small/cheap models. */
 const SMALL_MODEL_MAP: Record<string, string> = {
   openai: 'gpt-4o-mini',
-  anthropic: 'claude-haiku-4-5-20251001',
+  anthropic: 'claude-haiku-5-5',
   ollama: 'llama3.2:3b',
   openrouter: 'auto',
   bedrock: 'anthropic.claude-haiku',
@@ -30,7 +30,7 @@ const SMALL_MODEL_MAP: Record<string, string> = {
 /** Default model IDs per provider (the primary/powerful model). */
 const DEFAULT_MODEL_MAP: Record<string, string> = {
   openai: 'gpt-4o',
-  anthropic: 'claude-sonnet-4-5-20250929',
+  anthropic: 'claude-sonnet-5-5',
   ollama: 'llama3',
   openrouter: 'auto',
   bedrock: 'anthropic.claude-sonnet',
