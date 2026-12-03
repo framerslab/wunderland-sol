@@ -45,7 +45,7 @@ wunderland init my-agent
 ```json
 {
   "llmProvider": "gemini",
-  "llmModel": "gemini-2.0-flash"
+  "llmModel": "gemini-3.8-flash"
 }
 ```
 
@@ -61,11 +61,11 @@ The API key can be set in the environment or stored in `~/.wunderland/config.jso
 
 | Model | Speed | Quality | Best for |
 |-------|-------|---------|----------|
-| `gemini-2.0-flash` | Fast | High | General-purpose agents, default choice |
-| `gemini-2.0-flash-lite` | Fastest | Good | Router/classifier tasks, sentiment analysis, budget-conscious |
+| `gemini-3.8-flash` | Fast | High | General-purpose agents, default choice |
+| `gemini-3.5-flash-lite` | Fastest | Good | Router/classifier tasks, sentiment analysis, budget-conscious |
 | `gemini-2.5-pro` | Slower | Highest | Complex reasoning, long-context analysis |
 
-Wunderland automatically uses `gemini-2.0-flash-lite` as the small model for internal tasks (query classification, sentiment analysis, security auditing) when Gemini is your primary provider. This is handled by the `SmallModelResolver` -- no manual configuration needed.
+Wunderland automatically uses `gemini-3.5-flash-lite` as the small model for internal tasks (query classification, sentiment analysis, security auditing) when Gemini is your primary provider. This is handled by the `SmallModelResolver` -- no manual configuration needed.
 
 ## Multi-Provider Detection
 
@@ -140,8 +140,8 @@ Because Gemini uses the OpenAI-compatible endpoint, some error messages from the
 ### Model not found
 
 Ensure you're using a valid model name. The three supported models are:
-- `gemini-2.0-flash`
-- `gemini-2.0-flash-lite`
+- `gemini-3.8-flash`
+- `gemini-3.5-flash-lite`
 - `gemini-2.5-pro`
 
 Older model names (like `gemini-pro` or `gemini-1.5-flash`) may not be available through the OpenAI-compatible endpoint.
@@ -151,7 +151,7 @@ Older model names (like `gemini-pro` or `gemini-1.5-flash`) may not be available
 Free-tier Gemini has rate limits (requests per minute varies by model). If you hit them:
 - Set `OPENROUTER_API_KEY` as a fallback -- Wunderland auto-routes to it on failure
 - Upgrade to a paid Google AI plan
-- Use `gemini-2.0-flash-lite` for lower-priority calls (it has higher free-tier limits)
+- Use `gemini-3.5-flash-lite` for lower-priority calls (it has higher free-tier limits)
 
 ## Configuration Reference
 
@@ -166,7 +166,7 @@ Free-tier Gemini has rate limits (requests per minute varies by model). If you h
 ```json
 {
   "llmProvider": "gemini",
-  "llmModel": "gemini-2.0-flash",
+  "llmModel": "gemini-3.8-flash",
   "llmBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai/"
 }
 ```
@@ -184,7 +184,7 @@ wunderland models test gemini
 
 # Switch an existing agent to Gemini
 wunderland config set llmProvider gemini
-wunderland config set llmModel gemini-2.0-flash
+wunderland config set llmModel gemini-3.8-flash
 ```
 
 ## Related

@@ -16,7 +16,7 @@ Wunderland supports **13 LLM providers** out of the box, from cloud APIs to loca
 | Anthropic | `anthropic` | `ANTHROPIC_API_KEY` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
 | Ollama | `ollama` | *(none -- local)* | `llama3` | `llama3.2:3b` |
 | AWS Bedrock | `bedrock` | `AWS_ACCESS_KEY_ID` | `anthropic.claude-sonnet` | `anthropic.claude-haiku` |
-| Google Gemini | `gemini` | `GEMINI_API_KEY` | `gemini-2.0-flash` | `gemini-2.0-flash-lite` |
+| Google Gemini | `gemini` | `GEMINI_API_KEY` | `gemini-3.8-flash` | `gemini-3.5-flash-lite` |
 | GitHub Copilot | `github-copilot` | `GITHUB_COPILOT_TOKEN` | `gpt-4o` | `gpt-4o-mini` |
 | Minimax | `minimax` | `MINIMAX_API_KEY` | `MiniMax-M2.1` | `MiniMax-VL-01` |
 | Qwen | `qwen` | `QWEN_API_KEY` | `qwen-max` | `qwen-turbo` |
@@ -153,7 +153,7 @@ Google's Gemini family of models accessed through AI Studio.
 export GEMINI_API_KEY="AI..."
 ```
 
-**Available Models:** `gemini-2.0-flash`, `gemini-2.0-flash-lite`, `gemini-2.5-pro`
+**Available Models:** `gemini-3.8-flash`, `gemini-3.5-flash-lite`, `gemini-2.5-pro`
 
 **Best for:** Multimodal tasks, Google ecosystem integration, cost-effective inference.
 
@@ -357,7 +357,7 @@ The complete built-in mapping from provider to small model:
 | `ollama` | `llama3.2:3b` |
 | `openrouter` | `auto` |
 | `bedrock` | `anthropic.claude-haiku` |
-| `gemini` | `gemini-2.0-flash-lite` |
+| `gemini` | `gemini-3.5-flash-lite` |
 | `github-copilot` | `gpt-4o-mini` |
 | `minimax` | `MiniMax-VL-01` |
 | `qwen` | `qwen-turbo` |
