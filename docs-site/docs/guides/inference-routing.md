@@ -227,7 +227,9 @@ The router estimates inference cost based on token count and model-specific rate
 | `llama3.2:3b` (local) | $0.00001 |
 | `dolphin-llama3:8b` (local) | $0.00005 |
 | `gpt-4` | $0.03 |
-| `claude-3` | $0.015 |
+| `claude-haiku-5-5` | $0.00026 |
+| `claude-sonnet-5-5` | $0.0052 |
+| `claude-opus-5-5` | $0.0104 |
 
 Token estimation uses a rough `length / 4` heuristic for input, multiplied by complexity-dependent output multipliers:
 - Simple: 0.5x input tokens
