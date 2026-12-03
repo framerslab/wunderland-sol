@@ -293,7 +293,7 @@ Yes — run `wunderland login` to authenticate with OAuth. See `wunderland help 
 | Priority | Provider | Why |
 |----------|----------|-----|
 | Best quality | OpenAI (`gpt-4o`) or Anthropic (`claude-sonnet-5-5`) | Strongest tool calling |
-| Best value | OpenAI (`gpt-4o-mini`) or Gemini (`gemini-2.0-flash`) | Low cost, fast |
+| Best value | OpenAI (`gpt-4o-mini`) or Gemini (`gemini-3.8-flash`) | Low cost, fast |
 | Most private | Ollama (local) | Data never leaves your machine |
 | Most flexible | OpenRouter | 200+ models, single API key |
 
