@@ -35,7 +35,7 @@ export const LLM_PROVIDERS = [
   { id: 'openrouter', label: 'OpenRouter', envVar: 'OPENROUTER_API_KEY', docsUrl: 'https://openrouter.ai/keys', models: ['auto'] },
   { id: 'ollama', label: 'Ollama (local)', envVar: '', docsUrl: 'https://ollama.ai/', models: ['llama3', 'llama3.2:3b', 'mistral', 'codellama'] },
   { id: 'bedrock', label: 'AWS Bedrock', envVar: 'AWS_ACCESS_KEY_ID', docsUrl: 'https://docs.aws.amazon.com/bedrock/latest/userguide/', models: ['anthropic.claude-sonnet', 'anthropic.claude-haiku'] },
-  { id: 'gemini', label: 'Google Gemini', envVar: 'GEMINI_API_KEY', docsUrl: 'https://aistudio.google.com/apikey', models: ['gemini-2.0-flash', 'gemini-2.0-flash-lite', 'gemini-2.5-pro'] },
+  { id: 'gemini', label: 'Google Gemini', envVar: 'GEMINI_API_KEY', docsUrl: 'https://aistudio.google.com/apikey', models: ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-pro'] },
   { id: 'github-copilot', label: 'GitHub Copilot', envVar: 'GITHUB_COPILOT_TOKEN', docsUrl: 'https://github.com/settings/copilot', models: ['gpt-4o', 'gpt-4o-mini'] },
   { id: 'minimax', label: 'Minimax', envVar: 'MINIMAX_API_KEY', docsUrl: 'https://platform.minimaxi.com/', models: ['MiniMax-M2.1', 'MiniMax-VL-01'] },
   { id: 'qwen', label: 'Qwen', envVar: 'QWEN_API_KEY', docsUrl: 'https://portal.qwen.ai/', models: ['qwen-max', 'qwen-turbo'] },

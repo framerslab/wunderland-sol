@@ -739,14 +739,14 @@
       "category": "integration",
       "providerId": "gemini",
       "displayName": "Google Gemini",
-      "description": "Google Gemini API — Gemini 2.0 Flash, Pro, and multimodal models.",
+      "description": "Google Gemini API — Gemini Flash, Pro, and multimodal models.",
       "requiredSecrets": [
         "gemini.apiKey"
       ],
       "defaultPriority": 90,
       "available": false,
-      "defaultModel": "gemini-2.0-flash",
-      "smallModel": "gemini-2.0-flash-lite",
+      "defaultModel": "gemini-3.8-flash",
+      "smallModel": "gemini-3.5-flash-lite",
       "apiBaseUrl": "https://generativelanguage.googleapis.com"
     },
     {
