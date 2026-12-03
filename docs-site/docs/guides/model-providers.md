@@ -13,7 +13,7 @@ Wunderland supports **13 LLM providers** out of the box, from cloud APIs to loca
 | Provider | ID | Env Variable | Default Model | Small Model |
 |----------|----|-------------|---------------|-------------|
 | OpenAI | `openai` | `OPENAI_API_KEY` | `gpt-4o` | `gpt-4o-mini` |
-| Anthropic | `anthropic` | `ANTHROPIC_API_KEY` | `claude-sonnet-4-5-20250929` | `claude-haiku-4-5-20251001` |
+| Anthropic | `anthropic` | `ANTHROPIC_API_KEY` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
 | Ollama | `ollama` | *(none -- local)* | `llama3` | `llama3.2:3b` |
 | AWS Bedrock | `bedrock` | `AWS_ACCESS_KEY_ID` | `anthropic.claude-sonnet` | `anthropic.claude-haiku` |
 | Google Gemini | `gemini` | `GEMINI_API_KEY` | `gemini-2.0-flash` | `gemini-2.0-flash-lite` |
@@ -41,7 +41,7 @@ Industry-standard cloud LLM provider with GPT-4o and o-series models.
 export OPENAI_API_KEY="sk-..."
 ```
 
-**Available Models:** `gpt-4o-mini`, `gpt-4o`, `gpt-4.1-mini`, `gpt-4.1`, `o4-mini`
+**Available Models:** `gpt-4o-mini`, `gpt-4o`, `gpt-4.1-mini`, `gpt-4.1`, `gpt-6-luna`
 
 **Best for:** General-purpose agents, high-quality reasoning, function calling.
 
@@ -80,7 +80,7 @@ Claude family of models, known for strong reasoning and long context windows.
 export ANTHROPIC_API_KEY="sk-ant-..."
 ```
 
-**Available Models:** `claude-sonnet-4-5-20250929`, `claude-haiku-4-5-20251001`, `claude-opus-4-6`
+**Available Models:** `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-opus-5-5`
 
 **Best for:** Long-context analysis, nuanced reasoning, safety-conscious deployments.
 
@@ -338,7 +338,7 @@ const resolver = new SmallModelResolver({
   primaryProvider: 'anthropic',
 
   // Override the small model (instead of using the built-in mapping)
-  smallModelOverride: 'claude-haiku-4-5-20251001',
+  smallModelOverride: 'claude-haiku-5-5',
 
   // Fallback provider if primary is unavailable
   fallbackProvider: 'ollama',
@@ -353,7 +353,7 @@ The complete built-in mapping from provider to small model:
 | Provider | Small Model |
 |----------|-------------|
 | `openai` | `gpt-4o-mini` |
-| `anthropic` | `claude-haiku-4-5-20251001` |
+| `anthropic` | `claude-haiku-5-5` |
 | `ollama` | `llama3.2:3b` |
 | `openrouter` | `auto` |
 | `bedrock` | `anthropic.claude-haiku` |

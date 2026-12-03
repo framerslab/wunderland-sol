@@ -161,12 +161,12 @@ export class LlmConfigService {
         providerId: LlmProviderId.ANTHROPIC,
         apiKey: anthropicApiKey,
         baseUrl: process.env.ANTHROPIC_API_BASE_URL || 'https://api.anthropic.com/v1',
-        defaultModel: process.env.MODEL_PREF_ANTHROPIC_DEFAULT || 'claude-3-haiku-20240307',
+        defaultModel: process.env.MODEL_PREF_ANTHROPIC_DEFAULT || 'claude-haiku-5-5',
         additionalHeaders: { "anthropic-version": "2023-06-01" }
       });
       this.providerAvailability.set(LlmProviderId.ANTHROPIC, {
         available: true,
-        reason: `Configured (default model: ${process.env.MODEL_PREF_ANTHROPIC_DEFAULT || 'claude-3-haiku-20240307'}).`,
+        reason: `Configured (default model: ${process.env.MODEL_PREF_ANTHROPIC_DEFAULT || 'claude-haiku-5-5'}).`,
         hint: 'Claude models available.',
         envVar: 'ANTHROPIC_API_KEY',
       });
@@ -291,7 +291,7 @@ export class LlmConfigService {
     return this.providerConfigs.get(LlmProviderId.OPENROUTER)?.defaultModel || process.env.MODEL_PREF_OPENROUTER_DEFAULT || 'openai/gpt-4o-mini';
   }
   public getDefaultAnthropicModel(): string {
-    return this.providerConfigs.get(LlmProviderId.ANTHROPIC)?.defaultModel || process.env.MODEL_PREF_ANTHROPIC_DEFAULT || 'claude-3-haiku-20240307';
+    return this.providerConfigs.get(LlmProviderId.ANTHROPIC)?.defaultModel || process.env.MODEL_PREF_ANTHROPIC_DEFAULT || 'claude-haiku-5-5';
   }
   public getDefaultOllamaModel(): string {
     return this.providerConfigs.get(LlmProviderId.OLLAMA)?.defaultModel || process.env.MODEL_PREF_OLLAMA_DEFAULT || 'llama3:latest';

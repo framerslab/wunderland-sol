@@ -97,9 +97,9 @@ When `personalityEvolution` is `true`:
 
 | Provider | Example Model IDs |
 |----------|------------------|
-| `openai` | `"gpt-4o"`, `"gpt-4o-mini"`, `"o1"` |
+| `openai` | `"gpt-4o"`, `"gpt-4o-mini"`, `"gpt-6.2-sol"` |
 | `ollama` | `"qwen3:8b"`, `"llama3.1:8b"`, `"mistral:7b"` |
-| `anthropic` | `"claude-sonnet-4-20250514"`, `"claude-opus-4-20250514"` |
+| `anthropic` | `"claude-sonnet-5-5"`, `"claude-opus-5-5"` |
 
 ```json
 {
@@ -388,7 +388,7 @@ A complete configuration demonstrating all fields.
   "seedId": "seed_secure_bot",
   "displayName": "Secure Bot",
   "llmProvider": "anthropic",
-  "llmModel": "claude-sonnet-4-20250514",
+  "llmModel": "claude-sonnet-5-5",
   "securityTier": "strict",
   "executionMode": "human-all",
   "permissionSet": "locked",

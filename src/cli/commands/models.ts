@@ -135,7 +135,7 @@ async function testProvider(args: string[], globals: GlobalFlags): Promise<void>
           'anthropic-version': '2023-06-01',
           'content-type': 'application/json',
         },
-        body: JSON.stringify({ model: 'claude-haiku-4-5-20251001', max_tokens: 1, messages: [{ role: 'user', content: 'ping' }] }),
+        body: JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 200, output_config: { effort: 'low' }, messages: [{ role: 'user', content: 'ping' }] }),
       });
       // 200 or 4xx means the API is reachable (auth might fail but endpoint is up)
       reachable = res.status < 500;

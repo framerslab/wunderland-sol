@@ -182,7 +182,7 @@ function resolveFallbackModelId(
     return fallbackConfig.defaultModel || 'gpt-4o-mini';
   }
   if (fallbackProviderId === LlmProviderId.ANTHROPIC && candidate.startsWith('openai/')) {
-    return fallbackConfig.defaultModel || 'claude-3-haiku-20240307';
+    return fallbackConfig.defaultModel || 'claude-haiku-5-5';
   }
 
   return candidate;
@@ -232,7 +232,7 @@ export async function callLlm(
     // If modelId is prefixed (e.g., "openai/gpt-4o") and providerId is OpenRouter, that's fine.
     // If modelId is prefixed and providerId is specific (e.g., OpenAI), the service should handle stripping the prefix.
   } else if (modelId && modelId.includes('/')) {
-    // Model ID has a provider prefix, e.g., "openai/gpt-4o-mini" or "anthropic/claude-3-opus"
+    // Model ID has a provider prefix, e.g., "openai/gpt-4o-mini" or "anthropic/claude-opus-5.5"
     const [inferredProvider, ...modelNameParts] = modelId.split('/');
     const inferredProviderId = inferredProvider.toLowerCase() as LlmProviderId;
 

@@ -635,7 +635,7 @@ async function anthropicMessagesRequest(opts: {
     body: JSON.stringify({
       model: opts.model,
       max_tokens: opts.maxTokens,
-      temperature: opts.temperature,
+      ...(/^claude-(?:haiku|sonnet|opus)-5-5$/.test(opts.model) ? {} : { temperature: opts.temperature }),
       system: opts.system,
       messages: opts.messages,
       tools: opts.tools.length > 0 ? opts.tools : undefined,
@@ -645,6 +645,7 @@ async function anthropicMessagesRequest(opts: {
   const text = await res.text();
   if (!res.ok) throw new Error(`Anthropic error (${res.status}): ${text.slice(0, 300)}`);
   const data = JSON.parse(text);
+  if (data?.stop_reason === 'refusal') throw new Error('Anthropic refused the request.');
 
   const blocks: any[] = Array.isArray(data?.content) ? data.content : [];
   const textParts = blocks.filter((b) => b?.type === 'text' && typeof b?.text === 'string').map((b) => String(b.text));

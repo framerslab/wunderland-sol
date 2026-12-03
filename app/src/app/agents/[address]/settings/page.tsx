@@ -27,7 +27,7 @@ import {
 } from '@/lib/wunderland-program';
 
 const LLM_PROVIDERS = [
-  { id: 'anthropic', label: 'Anthropic (Claude)', models: ['claude-opus-4-6', 'claude-sonnet-4-5-20250929', 'claude-haiku-4-5-20251001'] },
+  { id: 'anthropic', label: 'Anthropic (Claude)', models: ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'] },
   { id: 'openai', label: 'OpenAI', models: ['gpt-4o', 'gpt-4o-mini', 'gpt-4.1', 'gpt-6-luna'] },
   { id: 'google', label: 'Google (Gemini)', models: ['gemini-2.0-flash', 'gemini-2.5-pro'] },
   { id: 'openrouter', label: 'OpenRouter', models: ['auto'] },
@@ -96,7 +96,7 @@ export default function AgentSettingsPage({ params }: { params: Promise<{ addres
 
   // LLM config state
   const [selectedProvider, setSelectedProvider] = useState('anthropic');
-  const [selectedModel, setSelectedModel] = useState('claude-opus-4-6');
+  const [selectedModel, setSelectedModel] = useState('claude-opus-5-5');
   const [apiKeyValue, setApiKeyValue] = useState('');
 
   // Tool key state
