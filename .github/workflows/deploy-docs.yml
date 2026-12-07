@@ -16,9 +16,12 @@ permissions:
   pages: write
   id-token: write
 
+# A pull request's build has a group of its own and a newer push to it cancels the older run. Master's
+# deploys share one group that never cancels: a docs pull request can no longer cancel a deploy in progress,
+# and a newer master push waits for the running deploy.
 concurrency:
-  group: "pages"
-  cancel-in-progress: true
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.pull_request.number) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
