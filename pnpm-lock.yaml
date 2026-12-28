@@ -184,8 +184,8 @@ importers:
         specifier: ^26.3.4
         version: 26.7.2(typescript@5.9.3)
       i18next-fs-backend:
-        specifier: ^2.6.1
-        version: 2.6.1
+        specifier: ^2.6.6
+        version: 2.6.6
       i18next-http-middleware:
         specifier: ^3.9.2
         version: 3.9.2
@@ -9032,8 +9032,8 @@ packages:
     resolution: {integrity: sha512-Y93lCzHYgGWdrJ66yIktxiaGULYc6oGiABxhcO5AufBeOyoIdZF7bIfLaOrbM0iGIOXQQgxxRrFEnb+Y6w1n4A==}
     engines: {node: '>=10.18'}
 
-  i18next-fs-backend@2.6.1:
-    resolution: {integrity: sha512-eYWTX7QT7kJ0sZyCPK6x1q+R63zvNKv2D6UdbMf15A8vNb2ZLyw4NNNZxPFwXlIv/U+oUtg8SakW6ZgJZcoqHQ==}
+  i18next-fs-backend@2.6.6:
+    resolution: {integrity: sha512-mYGu6Nt8RIp3X/U8Y+Gej1wo5xmYWmGKLqBGMCC2OCAou5rW5epeHgHmVcw20mJs9Z9+DAPHIxQPNCgFyPRMeg==}
 
   i18next-http-middleware@3.9.2:
     resolution: {integrity: sha512-vzd0Z89xR1yF2V2USVS2G6oOzNilTXsBkxQ16GFPGJO4whQI/LIreh4p4Qy7HXQlGrWVp83YaekuG36+t9anJA==}
@@ -25085,7 +25085,7 @@ snapshots:
 
   hyperdyperid@1.2.0: {}
 
-  i18next-fs-backend@2.6.1: {}
+  i18next-fs-backend@2.6.6: {}
 
   i18next-http-middleware@3.9.2: {}
 
