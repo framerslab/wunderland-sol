@@ -85,7 +85,7 @@ async function initializeI18n(): Promise<void> {
       .use(i18nextFsBackend)
       .use(i18nextHttpMiddleware.LanguageDetector)
       .init({
-         initImmediate: false, // Recommended for server-side, defers loading until first use
+         initAsync: false, // Recommended for server-side, loads synchronously before serving requests
          lng: DEFAULT_LOCALE, // Default language if detection fails
          fallbackLng: DEFAULT_LOCALE, // Fallback if a translation is missing in the detected language
       // `supportedLngs` should only contain locales for which you *actually have translation files*.
