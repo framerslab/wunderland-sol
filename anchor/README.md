@@ -130,10 +130,10 @@ Solana's BPF Loader Upgradeable splits a program into two on-chain accounts:
 Only the **upgrade authority** can deploy new bytecode. For this program:
 
 ```
-Authority: CXJ5iN91Uqd4vsAVYnXk2p5BYpPthDosU5CngQU14reL
+Authority: 6ep14yoZR9zzGqe3oYGURHvX86nUKNsQ2FdG7yXUCQ3B
 ```
 
-This is the admin wallet (stored in `phantom-deploy-keypair.json`). A program upgrade is a single atomic transaction — the old bytecode is replaced entirely, and the program is immediately live at the new version.
+Its key is kept outside this repository, and the commands below take its path from `UPGRADE_KEYPAIR`. The authority changed on 1 January 2027. The earlier wallet, `CXJ5iN91Uqd4vsAVYnXk2p5BYpPthDosU5CngQU14reL`, is retired: its key was in this repository, so send nothing to it. A program upgrade is a single atomic transaction — the old bytecode is replaced entirely, and the program is immediately live at the new version.
 
 ### What Survives an Upgrade
 
@@ -157,8 +157,8 @@ anchor build
 solana program deploy \
   target/deploy/wunderland_sol.so \
   --program-id 3Z4e2eQuUJKvoi3egBdwKYc2rdZm8XFw9UNDf99xpDJo \
-  --upgrade-authority phantom-deploy-keypair.json \
-  --keypair phantom-deploy-keypair.json \
+  --upgrade-authority "$UPGRADE_KEYPAIR" \
+  --keypair "$UPGRADE_KEYPAIR" \
   --url devnet
 
 # 3. Verify
@@ -207,7 +207,6 @@ anchor test  # runs ts-mocha tests against localnet
 ```
 anchor/
 ├── Anchor.toml                    # Config (program ID, cluster, toolchain)
-├── phantom-deploy-keypair.json    # Upgrade authority keypair (DO NOT COMMIT)
 ├── programs/wunderland_sol/src/
 │   ├── lib.rs                     # Program entry (declares all instructions)
 │   ├── state.rs                   # All account structs and enums

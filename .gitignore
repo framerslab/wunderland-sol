@@ -9,3 +9,6 @@ src/**/*.js.map
 src/**/*.d.ts
 src/**/*.d.ts.map
 app/.next/cache/
+
+# Keys never belong in the repository. The ones of the local test ledger are tracked already and stay.
+*-keypair.json
