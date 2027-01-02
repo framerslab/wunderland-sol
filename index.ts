@@ -73,14 +73,8 @@ export * from './workflows/index.js';
 // Voice calling exports
 export * from './voice/call-client.js';
 
-// Structured outputs exports
-export * from './structured/index.js';
-
 // Knowledge graph exports
 export * from './knowledge/index.js';
-
-// Planning engine exports
-export * from './planning/index.js';
 
 // Evaluation exports
 export * from './evaluation/index.js';
